@@ -239,6 +239,108 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Seed data route (for initial setup)
+  app.post('/api/seed-languages', async (req, res) => {
+    try {
+      const sampleLanguages = [
+        {
+          name: 'Python',
+          description: 'A versatile, beginner-friendly language perfect for web development, data science, and automation.',
+          icon: 'SiPython',
+          color: '#3776ab',
+          difficulty: 'beginner',
+          youtubeUrl: 'https://www.youtube.com/watch?v=rfscVS0vtbw',
+          youtubeThumbnail: 'https://img.youtube.com/vi/rfscVS0vtbw/maxresdefault.jpg',
+          isActive: true
+        },
+        {
+          name: 'JavaScript',
+          description: 'The language of the web. Essential for frontend development and increasingly popular for backend.',
+          icon: 'SiJavascript',
+          color: '#f7df1e',
+          difficulty: 'beginner',
+          youtubeUrl: 'https://www.youtube.com/watch?v=PkZNo7MFNFg',
+          youtubeThumbnail: 'https://img.youtube.com/vi/PkZNo7MFNFg/maxresdefault.jpg',
+          isActive: true
+        },
+        {
+          name: 'TypeScript',
+          description: 'JavaScript with static typing. Brings reliability and better tooling to large applications.',
+          icon: 'SiTypescript',
+          color: '#3178c6',
+          difficulty: 'intermediate',
+          youtubeUrl: 'https://www.youtube.com/watch?v=BwuLxPH8IDs',
+          youtubeThumbnail: 'https://img.youtube.com/vi/BwuLxPH8IDs/maxresdefault.jpg',
+          isActive: true
+        },
+        {
+          name: 'Java',
+          description: 'Enterprise-grade language known for its stability, security, and platform independence.',
+          icon: 'SiOpenjdk',
+          color: '#ed8b00',
+          difficulty: 'intermediate',
+          youtubeUrl: 'https://www.youtube.com/watch?v=eIrMbAQSU34',
+          youtubeThumbnail: 'https://img.youtube.com/vi/eIrMbAQSU34/maxresdefault.jpg',
+          isActive: true
+        },
+        {
+          name: 'C++',
+          description: 'Powerful systems programming language offering fine control over hardware and memory.',
+          icon: 'SiCplusplus',
+          color: '#00599c',
+          difficulty: 'advanced',
+          youtubeUrl: 'https://www.youtube.com/watch?v=vLnPwxZdW4Y',
+          youtubeThumbnail: 'https://img.youtube.com/vi/vLnPwxZdW4Y/maxresdefault.jpg',
+          isActive: true
+        },
+        {
+          name: 'Go',
+          description: 'Modern language designed for simplicity, concurrency, and building scalable web services.',
+          icon: 'SiGo',
+          color: '#00add8',
+          difficulty: 'intermediate',
+          youtubeUrl: 'https://www.youtube.com/watch?v=YS4e4q9oBaU',
+          youtubeThumbnail: 'https://img.youtube.com/vi/YS4e4q9oBaU/maxresdefault.jpg',
+          isActive: true
+        },
+        {
+          name: 'Rust',
+          description: 'Systems programming language focused on safety, speed, and concurrency without garbage collection.',
+          icon: 'SiRust',
+          color: '#000000',
+          difficulty: 'advanced',
+          youtubeUrl: 'https://www.youtube.com/watch?v=zF34dRivLOw',
+          youtubeThumbnail: 'https://img.youtube.com/vi/zF34dRivLOw/maxresdefault.jpg',
+          isActive: true
+        },
+        {
+          name: 'Swift',
+          description: 'Apple\'s modern language for iOS, macOS, and other Apple platform development.',
+          icon: 'SiSwift',
+          color: '#fa7343',
+          difficulty: 'intermediate',
+          youtubeUrl: 'https://www.youtube.com/watch?v=comQ1-x2a1Q',
+          youtubeThumbnail: 'https://img.youtube.com/vi/comQ1-x2a1Q/maxresdefault.jpg',
+          isActive: true
+        }
+      ];
+
+      // Clear existing languages and seed new ones
+      const existingLanguages = await storage.getLanguages();
+      if (existingLanguages.length === 0) {
+        for (const lang of sampleLanguages) {
+          await storage.createLanguage(lang);
+        }
+        res.json({ message: 'Languages seeded successfully', count: sampleLanguages.length });
+      } else {
+        res.json({ message: 'Languages already exist', count: existingLanguages.length });
+      }
+    } catch (error) {
+      console.error('Error seeding languages:', error);
+      res.status(500).json({ message: 'Failed to seed languages' });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

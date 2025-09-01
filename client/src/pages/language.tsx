@@ -4,13 +4,15 @@ import { useAuth } from "@/hooks/useAuth";
 import { useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { isUnauthorizedError } from "@/lib/authUtils";
+import type { Language, Lesson, Progress as ProgressType } from "@shared/schema";
 import NavigationHeader from "@/components/navigation-header";
 import Footer from "@/components/footer";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { Clock, BookOpen, Target } from "lucide-react";
+import { Clock, BookOpen, Target, Play } from "lucide-react";
+import YouTubePlayer from "@/components/youtube-player";
 
 export default function Language() {
   const { id } = useParams();
@@ -32,15 +34,15 @@ export default function Language() {
     }
   }, [isAuthenticated, isLoading, toast]);
 
-  const { data: language, isLoading: languageLoading, error: languageError } = useQuery({
+  const { data: language, isLoading: languageLoading, error: languageError } = useQuery<Language>({
     queryKey: ["/api/languages", id],
   });
 
-  const { data: lessons, isLoading: lessonsLoading, error: lessonsError } = useQuery({
+  const { data: lessons, isLoading: lessonsLoading, error: lessonsError } = useQuery<Lesson[]>({
     queryKey: ["/api/languages", id, "lessons"],
   });
 
-  const { data: progress, isLoading: progressLoading } = useQuery({
+  const { data: progress, isLoading: progressLoading } = useQuery<ProgressType[]>({
     queryKey: ["/api/progress"],
   });
 
@@ -137,6 +139,22 @@ export default function Language() {
               </div>
               <Progress value={completionPercentage} className="h-2" data-testid="progress-bar" />
             </div>
+
+            {/* YouTube Tutorial */}
+            {language.youtubeUrl && (
+              <div className="mt-8">
+                <h3 className="text-xl font-semibold mb-4 flex items-center space-x-2">
+                  <Play className="w-5 h-5" />
+                  <span>Tutorial Video</span>
+                </h3>
+                <YouTubePlayer
+                  videoUrl={language.youtubeUrl}
+                  title={`${language.name} Programming Tutorial`}
+                  thumbnail={language.youtubeThumbnail}
+                  className="max-w-3xl"
+                />
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -171,7 +189,7 @@ export default function Language() {
                                 <Clock className="w-3 h-3" />
                                 <span>{lesson.estimatedMinutes} min</span>
                               </div>
-                              <Badge variant="outline" size="sm">
+                              <Badge variant="outline">
                                 {lesson.level}
                               </Badge>
                             </div>

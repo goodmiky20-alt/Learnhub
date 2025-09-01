@@ -40,7 +40,7 @@ export default function FeaturesSection() {
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold mb-4" data-testid="features-title">
-              Why Choose CodeCraft?
+              Why Choose Mike learn hub?
             </h2>
             <p className="text-muted-foreground max-w-2xl mx-auto" data-testid="features-description">
               Our platform combines the best of interactive learning, real-world practice, and community support to accelerate your programming journey.

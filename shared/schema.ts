@@ -44,6 +44,8 @@ export const languages = pgTable("languages", {
   icon: varchar("icon", { length: 100 }).notNull(),
   color: varchar("color", { length: 50 }).notNull(),
   difficulty: varchar("difficulty", { length: 20 }).notNull(), // 'beginner', 'intermediate', 'advanced'
+  youtubeUrl: varchar("youtube_url", { length: 255 }), // YouTube tutorial URL
+  youtubeThumbnail: varchar("youtube_thumbnail", { length: 255 }), // YouTube thumbnail URL
   isActive: boolean("is_active").default(true),
   createdAt: timestamp("created_at").defaultNow(),
 });
@@ -195,7 +197,6 @@ export const codeExecutionsRelations = relations(codeExecutions, ({ one }) => ({
 
 // Insert schemas
 export const insertUserSchema = createInsertSchema(users).omit({
-  id: true,
   createdAt: true,
   updatedAt: true,
 });

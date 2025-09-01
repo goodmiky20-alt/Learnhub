@@ -78,9 +78,15 @@ export class DatabaseStorage implements IStorage {
   }
 
   async upsertUser(userData: UpsertUser): Promise<User> {
+    // For Replit Auth, we need to handle the case where user ID comes from claims
+    const userToInsert = {
+      ...userData,
+      id: userData.id || undefined, // Allow ID to be passed for upsert
+    };
+    
     const [user] = await db
       .insert(users)
-      .values(userData)
+      .values(userToInsert)
       .onConflictDoUpdate({
         target: users.id,
         set: {
@@ -166,7 +172,7 @@ export class DatabaseStorage implements IStorage {
       const [updatedProgress] = await db.update(progress)
         .set({
           ...progressData,
-          attempts: existingProgress.attempts + 1,
+          attempts: (existingProgress.attempts || 0) + 1,
           completedAt: progressData.completed ? new Date() : existingProgress.completedAt,
         })
         .where(eq(progress.id, existingProgress.id))
@@ -254,12 +260,12 @@ export class DatabaseStorage implements IStorage {
     
     recentProgress.forEach(p => {
       if (p.completedAt) {
-        const date = new Date(p.completedAt).toDateString();
+        const date = new Date(String(p.completedAt)).toDateString();
         completedDates.add(date);
       }
     });
     
-    const sortedDates = Array.from(completedDates).sort((a, b) => new Date(b).getTime() - new Date(a).getTime());
+    const sortedDates = Array.from(completedDates).sort((a, b) => new Date(String(b)).getTime() - new Date(String(a)).getTime());
     
     for (let i = 0; i < sortedDates.length; i++) {
       const checkDate = new Date(today);

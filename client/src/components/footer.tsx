@@ -40,7 +40,7 @@ export default function Footer() {
                 <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
                   <Code className="w-4 h-4 text-primary-foreground" />
                 </div>
-                <span className="text-xl font-bold">CodeCraft</span>
+                <span className="text-xl font-bold">Mike learn hub</span>
               </Link>
               <p className="text-muted-foreground mb-4" data-testid="footer-description">
                 Master programming languages through interactive learning and real-world practice.
@@ -120,7 +120,7 @@ export default function Footer() {
           
           <div className="border-t border-border pt-8 text-center text-muted-foreground">
             <p data-testid="footer-copyright">
-              &copy; 2024 CodeCraft. All rights reserved. Built with ❤️ for developers.
+              &copy; 2024 Mike learn hub. All rights reserved. Built with ❤️ for developers.
             </p>
           </div>
         </div>

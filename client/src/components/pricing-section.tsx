@@ -6,13 +6,14 @@ import { Check } from "lucide-react";
 const plans = [
   {
     name: "Free",
-    price: "$0",
+    price: "KES 0",
     period: "/month",
     features: [
       "3 programming languages",
       "Basic lessons and exercises",
       "Code editor access",
       "Community forum access",
+      "YouTube tutorial access",
     ],
     buttonText: "Get Started Free",
     buttonVariant: "outline" as const,
@@ -20,7 +21,7 @@ const plans = [
   },
   {
     name: "Pro",
-    price: "$19",
+    price: "KES 2,500",
     period: "/month",
     features: [
       "All 12+ programming languages",
@@ -28,6 +29,8 @@ const plans = [
       "Unlimited code execution",
       "Progress analytics",
       "Certificates of completion",
+      "All YouTube tutorials",
+      "Exercise solutions",
     ],
     buttonText: "Start Pro Trial",
     buttonVariant: "default" as const,
@@ -35,7 +38,7 @@ const plans = [
   },
   {
     name: "Team",
-    price: "$49",
+    price: "KES 6,500",
     period: "/month",
     features: [
       "Everything in Pro",
@@ -43,6 +46,7 @@ const plans = [
       "Team progress dashboard",
       "Priority support",
       "Custom learning paths",
+      "Team analytics",
     ],
     buttonText: "Contact Sales",
     buttonVariant: "outline" as const,
